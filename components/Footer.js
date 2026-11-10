@@ -36,7 +36,7 @@ export default function Footer({ s }) {
           </div>
         </div>
         <div className="bt"><span>© {new Date().getFullYear()} {c.legalName}. All rights reserved.</span><span>{c.hours}</span></div>
-        <p style={{ textAlign: 'center', marginTop: 16, fontSize: '.88rem' }}>Designed and developed by <a href="https://www.nexirasolution.in" target="_blank" rel="noopener noreferrer" style={{ color: '#9cc7f0', fontWeight: 600 }}>Nexira Solution</a></p>
+        {/* <p style={{ textAlign: 'center', marginTop: 16, fontSize: '.88rem' }}>Designed and developed by <a href="https://www.nexirasolution.in" target="_blank" rel="noopener noreferrer" style={{ color: '#9cc7f0', fontWeight: 600 }}>Nexira Solution</a></p> */}
       </div>
     </footer>
   );
