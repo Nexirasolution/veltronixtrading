@@ -1,4 +1,5 @@
 import EmailLink from '@/components/EmailLink';
+import PageHead from '@/components/PageHead';
 import EnquiryForm from '@/components/EnquiryForm';
 import { WaIcon } from '@/components/WhatsAppFloat';
 import { getSettings } from '@/lib/data';
@@ -8,14 +9,15 @@ export const revalidate = 300;
 export const metadata = { title: 'Contact us', description: 'Send an enquiry, chat on WhatsApp or visit us at Sharjah Media City Free Zone, UAE.', alternates: { canonical: '/contact' } };
 
 export default async function Contact() {
-  const c = (await getSettings()).company;
+  const st = await getSettings();
+  const c = st.company;
   const map = c.mapEmbedUrl || `https://www.google.com/maps?q=${encodeURIComponent(c.mapQuery || c.address)}&output=embed`;
   const open = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.mapQuery || c.address)}`;
   const subject = 'Enquiry from Veltronix website';
   const body = 'Hello Veltronix,\n\nI would like to enquire about: ';
   return (
     <>
-      <section className="phead"><div className="wrap"><h1>Contact us</h1><p>Send your requirement and we will respond with pricing and availability.</p></div></section>
+      <PageHead title="Contact us" subtitle="Send your requirement and we will respond with pricing and availability." image={st.pageBanners.contact} />
       <section className="sec" id="enquiry">
         <div className="wrap cgrid">
           <div className="panel"><h2 style={{ fontSize: '1.6rem', marginBottom: 20 }}>Send an enquiry</h2><EnquiryForm whatsapp={c.whatsapp} /></div>

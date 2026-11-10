@@ -6,12 +6,19 @@ export default function Footer({ s }) {
   const c = s.company;
   const socials = [['LinkedIn', s.social.linkedin], ['Facebook', s.social.facebook], ['Instagram', s.social.instagram]].filter(([, u]) => u);
   const subject = 'Enquiry from Veltronix website';
+  const bg = s.pageBanners?.footer;
   return (
-    <footer className="ftr">
+    <footer className={`ftr ${bg ? 'has-img' : ''}`}>
+      {bg && (
+        <>
+          <Image src={bg} alt="" fill sizes="100vw" quality={70} className="fbg" />
+          <div className="fov" />
+        </>
+      )}
       <div className="wrap">
         <div className="cols">
           <div>
-            <span className="lg"><Image src="/logo.webp" alt={c.name} width={120} height={40} /></span>
+            <span className="lg"><Image src="/logo.webp" alt={c.name} width={162} height={54} /></span>
             <p>{c.tagline}</p>
             {socials.length > 0 && <ul className="row" style={{ marginTop: 14, gap: 18 }}>{socials.map(([n, u]) => <li key={n}><a href={u} target="_blank" rel="noopener noreferrer">{n}</a></li>)}</ul>}
           </div>
@@ -29,7 +36,7 @@ export default function Footer({ s }) {
           </div>
         </div>
         <div className="bt"><span>© {new Date().getFullYear()} {c.legalName}. All rights reserved.</span><span>{c.hours}</span></div>
-        <p style={{ textAlign: 'center', marginTop: 16, fontSize: '.88rem' }}>Designed and developed by <a href="https://www.nexirasolution.in" target="_blank" rel="noopener noreferrer" style={{ color: '#7fd3e6', fontWeight: 600 }}>Nexira Solution</a></p>
+        <p style={{ textAlign: 'center', marginTop: 16, fontSize: '.88rem' }}>Designed and developed by <a href="https://www.nexirasolution.in" target="_blank" rel="noopener noreferrer" style={{ color: '#9cc7f0', fontWeight: 600 }}>Nexira Solution</a></p>
       </div>
     </footer>
   );

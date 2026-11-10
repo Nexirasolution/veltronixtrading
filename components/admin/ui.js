@@ -12,7 +12,7 @@ export async function api(url, { method = 'GET', body } = {}) {
 async function compress(file) {
   if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return file;
   const bmp = await createImageBitmap(file);
-  const sc = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+  const sc = Math.min(1, 2200 / Math.max(bmp.width, bmp.height));
   const c = document.createElement('canvas');
   c.width = Math.round(bmp.width * sc); c.height = Math.round(bmp.height * sc);
   c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);

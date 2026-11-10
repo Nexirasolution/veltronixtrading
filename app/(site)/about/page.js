@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import Reveal from '@/components/Reveal';
+import PageHead from '@/components/PageHead';
 import { getSettings } from '@/lib/data';
 
 export const revalidate = 300;
@@ -11,21 +12,21 @@ export default async function About() {
   const a = s.about;
   return (
     <>
-      <section className="phead"><div className="wrap"><h1>About {s.company.legalName}</h1><p>{s.company.tagline}</p></div></section>
+      <PageHead title={`About ${s.company.legalName}`} subtitle={s.company.tagline} image={s.pageBanners.about} />
       <section className="sec">
         <div className={`wrap ${a.image ? 'split' : ''}`}>
-          <Reveal>
+          <Reveal variant="left">
             <h2 style={{ fontSize: 'clamp(1.7rem,3.2vw,2.5rem)', maxWidth: '24ch' }}>{a.heading}</h2>
             <div className="ruler" />
-            <div style={{ marginTop: 24, display: 'grid', gap: 16, maxWidth: '68ch', color: '#2d4655' }}>{a.paragraphs.map((p, i) => <p key={i}>{p}</p>)}</div>
+            <div style={{ marginTop: 24, display: 'grid', gap: 16, maxWidth: '68ch', color: '#2c3e55' }}>{a.paragraphs.map((p, i) => <p key={i}>{p}</p>)}</div>
           </Reveal>
-          {a.image && <Reveal delay={100} className="imgbox"><Image src={a.image} alt={s.company.name} fill sizes="(max-width:860px) 100vw, 560px" /></Reveal>}
+          {a.image && <Reveal variant="right" delay={100} className="imgbox"><Image src={a.image} alt={s.company.name} fill sizes="(max-width:860px) 100vw, 560px" /></Reveal>}
         </div>
       </section>
       <section className="sec alt">
         <div className="wrap mv">
-          <Reveal><div><h3>Our mission</h3><p>{a.mission}</p></div></Reveal>
-          <Reveal delay={100}><div><h3>Our vision</h3><p>{a.vision}</p></div></Reveal>
+          <Reveal variant="left"><div><h3>Our mission</h3><p>{a.mission}</p></div></Reveal>
+          <Reveal variant="right" delay={100}><div><h3>Our vision</h3><p>{a.vision}</p></div></Reveal>
         </div>
       </section>
       <section className="sec">

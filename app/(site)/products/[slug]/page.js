@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import PageHead from '@/components/PageHead';
 import Gallery from '@/components/Gallery';
 import EnquiryForm from '@/components/EnquiryForm';
 import ProductCard from '@/components/ProductCard';
@@ -25,12 +26,9 @@ export default async function ProductPage({ params }) {
 
   return (
     <>
-      <section className="phead">
-        <div className="wrap">
+      <PageHead title={p.name} image={s.pageBanners.products}>
           <div className="crumbs"><Link href="/">Home</Link> / <Link href="/products">Products</Link>{p.category && <> / <Link href={`/products?category=${p.category.slug}`}>{p.category.name}</Link></>}</div>
-          <h1>{p.name}</h1>
-        </div>
-      </section>
+        </PageHead>
       <section className="sec" style={{ paddingTop: 48 }}>
         <div className="wrap">
           <div className="pd">

@@ -1,5 +1,6 @@
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import MobileBar from '@/components/MobileBar';
 import WhatsAppFloat from '@/components/WhatsAppFloat';
 import { getSettings } from '@/lib/data';
 
@@ -25,10 +26,11 @@ export default async function SiteLayout({ children }) {
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
-      <Header name={s.company.name} />
+      <Header name={s.company.name} phone={s.company.phone} email={s.company.email} whatsapp={s.company.whatsapp} />
       <main id="main">{children}</main>
       <Footer s={s} />
       <WhatsAppFloat number={s.company.whatsapp} />
+      <MobileBar phone={s.company.phone} whatsapp={s.company.whatsapp} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(org) }} />
     </>
   );

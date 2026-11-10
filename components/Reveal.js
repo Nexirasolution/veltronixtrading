@@ -1,7 +1,8 @@
 'use client';
 import { useEffect, useRef } from 'react';
 
-export default function Reveal({ children, className = '', delay = 0, as: Tag = 'div', ...rest }) {
+/** Scroll-reveal wrapper. variant: up (default) | left | right | zoom */
+export default function Reveal({ children, className = '', delay = 0, variant = 'up', as: Tag = 'div', style, ...rest }) {
   const ref = useRef(null);
   useEffect(() => {
     const el = ref.current;
@@ -11,5 +12,5 @@ export default function Reveal({ children, className = '', delay = 0, as: Tag = 
     io.observe(el);
     return () => io.disconnect();
   }, []);
-  return <Tag ref={ref} className={`rv ${className}`} style={{ transitionDelay: `${delay}ms` }} {...rest}>{children}</Tag>;
+  return <Tag ref={ref} className={`rv rv-${variant} ${className}`} style={{ transitionDelay: `${delay}ms`, ...style }} {...rest}>{children}</Tag>;
 }
