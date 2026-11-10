@@ -6,6 +6,7 @@ import CountUp from '@/components/CountUp';
 import { WaIcon } from '@/components/WhatsAppFloat';
 import { getSettings, getProducts, getCategories } from '@/lib/data';
 import { waLink } from '@/lib/utils';
+import { sanitizeInline, animateWords, stripTags } from '@/lib/richText';
 
 export const revalidate = 300;
 
@@ -17,7 +18,8 @@ export default async function Home() {
   products.forEach((p) => p.category && (counts[p.category.slug] = (counts[p.category.slug] || 0) + 1));
   const liveCats = cats.filter((c) => counts[c.slug]);
   const c = s.company;
-  const words = s.hero.title.split(' ');
+  const heroTitleHtml = animateWords(sanitizeInline(s.hero.title));
+  const heroSubHtml = sanitizeInline(s.hero.subtitle);
 
   return (
     <>
@@ -30,10 +32,8 @@ export default async function Home() {
         )}
         <div className="wrap">
           <div>
-            <h1 aria-label={s.hero.title}>
-              {words.map((w, i) => <span className="w" aria-hidden="true" key={i}><span style={{ '--i': i }}>{w}</span>{' '}</span>)}
-            </h1>
-            <p className="seq s2">{s.hero.subtitle}</p>
+            <h1 className="rich" aria-label={stripTags(s.hero.title)} dangerouslySetInnerHTML={{ __html: heroTitleHtml }} />
+            <p className="seq s2 rich" dangerouslySetInnerHTML={{ __html: heroSubHtml }} />
             <div className="row seq s4">
               <Link href="/products" className="btn">{s.hero.primaryCta}</Link>
               <a href={waLink(c.whatsapp, 'Hello Veltronix, I would like to enquire about your products.')} target="_blank" rel="noopener noreferrer" className="btn ghost"><WaIcon size={20} /> {s.hero.secondaryCta}</a>
