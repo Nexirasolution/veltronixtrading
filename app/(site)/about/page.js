@@ -35,7 +35,7 @@ export default async function About() {
           <div className="why">{s.whyUs.map((x, i) => <Reveal key={x.title} delay={(i % 3) * 80}><h3>{x.title}</h3><p>{x.text}</p></Reveal>)}</div>
         </div>
       </section>
-      <section className="cta"><div className="wrap"><h2>Let’s find the right instrument for your business.</h2><Link href="/contact#enquiry" className="btn">Contact us</Link></div></section>
+      <section className="cta"><div className="wrap"><h2>Let’s find the right instrument for your Business.</h2><Link href="/contact#enquiry" className="btn">Contact us</Link></div></section>
     </>
   );
 }
