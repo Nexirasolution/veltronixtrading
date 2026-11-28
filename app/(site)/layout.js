@@ -2,7 +2,9 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import MobileBar from '@/components/MobileBar';
 import WhatsAppFloat from '@/components/WhatsAppFloat';
-import { getSettings } from '@/lib/data';
+import { getSettings, getMenuCategories } from '@/lib/data';
+
+export const revalidate = 60; // menu + settings refresh at most once a minute
 
 export async function generateMetadata() {
   const s = await getSettings();
@@ -17,7 +19,7 @@ export async function generateMetadata() {
 }
 
 export default async function SiteLayout({ children }) {
-  const s = await getSettings();
+  const [s, categories] = await Promise.all([getSettings(), getMenuCategories()]);
   const org = {
     '@context': 'https://schema.org', '@type': 'Organization', name: s.company.legalName,
     email: s.company.email, telephone: s.company.phone, address: s.company.address,
@@ -26,7 +28,13 @@ export default async function SiteLayout({ children }) {
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
-      <Header name={s.company.name} phone={s.company.phone} email={s.company.email} whatsapp={s.company.whatsapp} />
+      <Header
+        name={s.company.name}
+        phone={s.company.phone}
+        email={s.company.email}
+        whatsapp={s.company.whatsapp}
+        categories={categories}
+      />
       <main id="main">{children}</main>
       <Footer s={s} />
       <WhatsAppFloat number={s.company.whatsapp} />

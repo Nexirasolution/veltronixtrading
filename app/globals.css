@@ -292,3 +292,79 @@ main{overflow-x:clip}
 .ftr>.wrap{position:relative;z-index:1}
 .ftr .fbg{object-fit:cover;object-position:center}
 .ftr .fov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,35,64,.92),rgba(12,35,64,.86))}
+
+/* ================= products mega menu (category list + product flyout) =================
+   Uses the tokens above (--ink, --teal, --teal-d, --mist, --line, --slate, --hf) and the 900px burger breakpoint. */
+
+.mega-wrap{position:relative;display:flex;align-items:center}
+.mega-trigger{display:inline-flex;align-items:center;gap:7px;background:none;border:0;cursor:pointer;color:inherit;
+  position:relative;font-weight:500;font-size:.97rem;padding:6px 0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.mega-trigger svg{width:10px;height:6px;flex:none;transition:transform .25s}
+.mega-wrap.is-open .mega-trigger svg{transform:rotate(180deg)}
+.mega-trigger::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.mega-trigger:hover::after,.mega-wrap.is-open .mega-trigger::after,.mega-trigger[aria-current=page]::after{transform:scaleX(1)}
+.mega[hidden]{display:none}
+.mega ul{list-style:none;margin:0;padding:0}
+
+.mega-label{font-size:.78rem;font-weight:600;letter-spacing:.02em;color:var(--slate);padding:0 24px 10px}
+.mega-row{display:flex;align-items:center}
+.mega .mega-cat{flex:1;min-width:0;display:block;padding:11px 24px;color:#3a4a5f;font-size:.95rem;font-weight:500;line-height:1.3;transition:color .15s,background .15s}
+.mega-chev{flex:none;width:36px;height:36px;margin-right:14px;display:grid;place-items:center;background:none;border:0;border-radius:6px;color:var(--slate);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.mega-chev svg{width:7px;height:12px;transition:transform .2s,color .2s}
+.mega-all{display:none}
+.mega-subs a{display:block;color:#3a4a5f;font-size:.92rem;line-height:1.3;transition:color .15s,background .15s}
+
+/* ---------- Desktop / large tablet: list on the left, products flyout on the right ---------- */
+@media(min-width:901px){
+  .hdr .nav{align-self:stretch}                 /* panel starts at the header's bottom edge: no hover gap */
+  .mega{position:absolute;top:100%;left:-20px;z-index:80;width:min(640px,calc(100vw - 40px));
+    background:#fff;border:1px solid var(--line);border-top:3px solid var(--teal);border-radius:0 0 10px 10px;
+    box-shadow:0 24px 48px -22px rgba(12,35,64,.4);animation:megaIn .22s cubic-bezier(.2,.7,.2,1)}
+  @keyframes megaIn{from{opacity:0;transform:translateY(-8px)}}
+
+  .mega-cats{width:280px;min-height:320px;max-height:min(560px,72vh);overflow-y:auto;overscroll-behavior:contain;
+    border-right:1px solid var(--line);padding:20px 0 14px}
+  .mega-cats>li.on>.mega-row{background:var(--mist)}
+  .mega-cats>li.on .mega-cat{color:var(--teal-d)}
+  .mega-cats>li.on .mega-chev{color:var(--teal-d)}
+  .mega-cats>li.on .mega-chev svg{transform:translateX(3px)}
+  .mega-cats>li:not(.on)>.mega-row:hover .mega-cat{color:var(--ink)}
+
+  .mega-subs{display:none;position:absolute;top:0;bottom:0;left:280px;right:0;overflow-y:auto;overscroll-behavior:contain;padding:20px 0 14px}
+  .mega-cats>li.on>.mega-subs{display:block}
+  .mega-subs a{padding:9px 24px}
+  .mega-subs li:not(.mega-label) a:hover{color:var(--teal-d);background:var(--mist)}
+  .mega-viewall{margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
+  .mega-viewall a{font-weight:600;color:var(--teal-d)}
+}
+@media(min-width:901px) and (hover:hover){.mega-chev{pointer-events:none}} /* mouse: hover drives the flyout; touch tablets can still tap the chevron */
+
+/* ---------- Mobile / small tablet: accordion inside the slide-in drawer ---------- */
+@media(max-width:900px){
+  .mega-wrap{display:block;width:100%}
+  .nav .mega-trigger{width:100%;justify-content:space-between;padding:16px 2px;border-bottom:1px solid var(--line);
+    font-family:var(--hf);font-size:1.3rem;font-weight:600;letter-spacing:-.01em;
+    opacity:0;transform:translateX(18px);transition:opacity .4s,transform .4s}
+  .nav .mega-trigger::after{display:none}
+  .nav .mega-trigger[aria-current=page]{color:var(--teal)}
+  .nav.open .mega-trigger{opacity:1;transform:none;transition-delay:.18s}
+  .mega-trigger svg{width:14px;height:8px}
+
+  .mega{margin:2px 0 10px}
+  .mega-label{display:none}
+  .mega-all{display:block}
+  .mega-row{border-bottom:1px solid var(--line)}
+  .mega .mega-cat{padding:14px 4px;font-size:1.02rem;min-height:48px;display:flex;align-items:center}
+  .mega-chev{width:48px;height:48px;margin:0;border-radius:0}
+  .mega-chev svg{width:8px;height:13px;transform:rotate(90deg)}
+  .mega-cats>li.on .mega-chev svg{transform:rotate(-90deg)}
+  .mega-cats>li.on .mega-cat{color:var(--teal-d)}
+
+  .mega-subs{display:none;margin:2px 0 8px 6px;padding:2px 0 2px 12px;border-left:2px solid var(--teal)}
+  .mega-cats>li.on>.mega-subs{display:block}
+  .mega-subs a{padding:11px 10px;font-size:.95rem;color:var(--slate)}
+  .mega-subs a:hover{color:var(--teal-d)}
+  .mega-viewall a{font-weight:600;color:var(--teal-d)}
+}
+
+@media(prefers-reduced-motion:reduce){.mega{animation:none}.mega-trigger svg,.mega-chev svg{transition:none}}
